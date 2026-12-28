@@ -1,0 +1,400 @@
+ً, [12/28/2026 6:59 PM]
+<!-- نافذة الترحيب المنبثقة (Welcome Modal) -->
+<div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md transition-all duration-500 ease-out">
+    <div id="welcome-modal-content" class="glass-card rounded-3xl p-8 sm:p-10 max-w-md w-full text-center border border-white/20 shadow-2xl transform transition-all duration-500 ease-out">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-fuchsia-500 to-pink-500 p-1 shadow-lg shadow-pink-500/30 flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-slate-900/90 flex items-center justify-center">
+                <i class="fa-solid fa-heart text-3xl text-pink-400 animate-pulse"></i>
+            </div>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-relaxed mb-8">
+            مورا باشا بيسلم عليك وبيقولك بحبك
+        </h2>
+        <button id="welcome-ok-btn" onclick="closeWelcomeModal()"
+                class="shimmer-btn pulse-glow-btn w-full sm:w-auto min-w-[160px] py-3.5 px-8 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-cyan-500 hover:from-fuchsia-500 hover:to-cyan-400 text-white font-bold text-lg transform hover:-translate-y-1 active:translate-y-0 transition-all duration-300 cursor-pointer">
+            حسناً
+        </button>
+    </div>
+</div>
+
+<!-- كانفاس الخلفية المتحركة (نجوم وجزيئات متوهجة) -->
+<canvas id="bg-particles"></canvas>
+
+<!-- خلفية جمالية بإضاءات ناعمة -->
+<div class="bg-orb w-80 h-80 bg-purple-600 top-[-4rem] right-[-4rem]"></div>
+<div class="bg-orb w-96 h-96 bg-cyan-600 bottom-[-6rem] left-[-6rem]" style="animation-delay: -6s;"></div>
+<div class="bg-orb w-64 h-64 bg-pink-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20" style="animation-delay: -11s;"></div>
+
+<!-- المحتوى الرئيسي -->
+<main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+
+    <!-- 1. قسم الهيرو / التعريف الشخصي -->
+    <header class="glass-card tilt-card reveal-item rounded-3xl p-8 sm:p-12 text-center transition-all duration-300">
+        <!-- صورة شخصية دائرية مع حلقة توهج دوارة وحركة طفو -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+            <div class="float-avatar relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+                <div class="rotating-ring absolute inset-0 rounded-full p-[3px] shadow-xl shadow-fuchsia-500/30">
+                    <div class="w-full h-full rounded-full bg-slate-900"></div>
+                </div>
+                <div class="relative w-[calc(100%-8px)] h-[calc(100%-8px)] rounded-full overflow-hidden bg-slate-900 flex items-center justify-center z-10">
+                    <img id="preview-mai" src="" alt="صورة مي رضا فتحي فهمي" class="w-full h-full object-cover hidden">
+                    <div id="placeholder-mai" class="flex items-center justify-center w-full h-full">
+                        <i class="fa-solid fa-user text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-tr from-fuchsia-400 to-cyan-300"></i>
+                    </div>
+                </div>
+            </div>
+            <label class="cursor-pointer inline-flex items-center justify-center gap-2 py-1.5 px-4 rounded-xl bg-fuchsia-500/15 hover:bg-fuchsia-500/30 border border-fuchsia-400/30 text-fuchsia-200 text-xs font-semibold transition-colors duration-200">
+                <i class="fa-solid fa-upload text-[11px]"></i>
+                <span>اختيار / استبدال الصورة</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'preview-mai', 'placeholder-mai')">
+            </label>
+        </div>
+
+        <!-- الاسم والعنوان الفرعي -->
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+            مي رضا فتحي فهمي
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg font-medium mb-8">
+            السيرة الذاتية والروابط الشخصية
+        </p>
+
+        <!-- زر حساب تيك توك الشخصي -->
+        <a href="https://www.tiktok.
+
+ً, [12/28/2026 6:59 PM]
+com/@mvi_fvhmi?_r=1&_t=ZS-9CbotWyCcp2"
+           target="_blank" rel="noopener noreferrer"
+           class="shimmer-btn inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-cyan-500 hover:from-fuchsia-500 hover:to-cyan-400 text-white font-bold text-base sm:text-lg shadow-lg shadow-fuchsia-500/25 transform hover:-translate-y-1 transition-all duration-300">
+            <i class="fa-brands fa-tiktok text-xl"></i>
+            <span>حسابي على تيك توك</span>
+        </a>
+    </header>
+
+    <!-- 2. قسم العائلة والإخوة -->
+    <section aria-labelledby="family-heading" class="space-y-6">
+        <div class="reveal-item flex items-center gap-3 px-2">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
+                <i class="fa-solid fa-users text-lg"></i>
+            </div>
+            <h2 id="family-heading" class="text-2xl sm:text-3xl font-bold text-white">
+                العائلة والإخوة
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- بطاقة جنى (TikTok) مع صورة ومعاينة -->
+            <div class="glass-card tilt-card reveal-item rounded-2xl p-6 flex flex-col justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-pink-300 text-xl">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">جني</h3>
+                        <p class="text-sm text-slate-400">جني</p>
+                    </div>
+                </div>
+                <!-- منطقة صورة جنى الدائرية -->
+                <div class="flex flex-col items-center gap-3 py-2">
+                    <div class="relative w-28 h-28 rounded-full overflow-hidden bg-slate-900/70 border-2 border-pink-400/40 shadow-lg flex items-center justify-center">
+                        <img id="preview-jana" src="" alt="صورة جنى" class="w-full h-full object-cover hidden">
+                        <div id="placeholder-jana" class="text-center p-2 text-slate-400">
+                            <i class="fa-regular fa-image text-2xl text-pink-300/70 mb-1"></i>
+                            <p class="text-[11px] leading-tight">صورة جنى</p>
+                        </div>
+                    </div>
+                    <label class="cursor-pointer inline-flex items-center justify-center gap-2 py-1.5 px-4 rounded-xl bg-pink-500/15 hover:bg-pink-500/30 border border-pink-400/30 text-pink-200 text-xs font-semibold transition-colors duration-200">
+                        <i class="fa-solid fa-upload text-[11px]"></i>
+                        <span>اختيار / استبدال الصورة</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'preview-jana', 'placeholder-jana')">
+                    </label>
+                </div>
+                <a href="https://www.tiktok.com/@jvnv_fvhmi?_r=1&_t=ZS-9CbnIPHc80c"
+                   target="_blank" rel="noopener noreferrer"
+                   class="shimmer-btn w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-pink-500/80 text-white font-semibold transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    <span>زيارة الحساب</span>
+                </a>
+            </div>
+
+            <!-- بطاقة ملك (TikTok) مع صورة ومعاينة -->
+            <div class="glass-card tilt-card reveal-item rounded-2xl p-6 flex flex-col justify-between gap-5" style="transition-delay: 80ms;">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-xl">
+                        <i class="fa-brands fa-tiktok"></i>
+
+ً, [12/28/2026 6:59 PM]
+</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">ملك</h3>
+                        <p class="text-sm text-slate-400">حساب تيك توك</p>
+                    </div>
+                </div>
+                <!-- منطقة صورة ملك الدائرية -->
+                <div class="flex flex-col items-center gap-3 py-2">
+                    <div class="relative w-28 h-28 rounded-full overflow-hidden bg-slate-900/70 border-2 border-cyan-400/40 shadow-lg flex items-center justify-center">
+                        <img id="preview-malak" src="" alt="صورة ملك" class="w-full h-full object-cover hidden">
+                        <div id="placeholder-malak" class="text-center p-2 text-slate-400">
+                            <i class="fa-regular fa-image text-2xl text-cyan-300/70 mb-1"></i>
+                            <p class="text-[11px] leading-tight">صورة ملك</p>
+                        </div>
+                    </div>
+                    <label class="cursor-pointer inline-flex items-center justify-center gap-2 py-1.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-200 text-xs font-semibold transition-colors duration-200">
+                        <i class="fa-solid fa-upload text-[11px]"></i>
+                        <span>اختيار / استبدال الصورة</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'preview-malak', 'placeholder-malak')">
+                    </label>
+                </div>
+                <a href="https://www.tiktok.com/@malak_fahmi.m?_r=1&_t=ZS-9CbnMPfApk5"
+                   target="_blank" rel="noopener noreferrer"
+                   class="shimmer-btn w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-cyan-500/80 text-white font-semibold transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    <span>زيارة الحساب</span>
+                </a>
+            </div>
+
+            <!-- بطاقة أمي (TikTok) -->
+            <div class="glass-card tilt-card reveal-item rounded-2xl p-6 flex flex-col justify-between gap-5" style="transition-delay: 160ms;">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-xl">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">أمي</h3>
+                        <p class="text-sm text-slate-400">حساب تيك توك</p>
+                    </div>
+                </div>
+                <a href="https://www.tiktok.com/@shahdredafathy?_r=1&_t=ZS-9CbnOOEUfCO"
+                   target="_blank" rel="noopener noreferrer"
+                   class="shimmer-btn w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-purple-500/80 text-white font-semibold transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    <span>زيارة الحساب</span>
+                </a>
+            </div>
+
+            <!-- بطاقة أمي (Facebook) مع شارة (مش أكيد) -->
+            <div class="glass-card tilt-card reveal-item rounded-2xl p-6 flex flex-col justify-between gap-5" style="transition-delay: 240ms;">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400 text-xl">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center flex-wrap gap-2">
+                                <h3 class="text-xl font-bold text-white">أمي</h3>
+
+ً, [12/28/2026 6:59 PM]
+<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                    (مش أكيد)
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-400">حساب فيسبوك</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.facebook.com/share/1ANU8xRwiX/?mibextid=wwXIfr"
+                   target="_blank" rel="noopener noreferrer"
+                   class="shimmer-btn w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-blue-600/80 text-white font-semibold transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    <span>زيارة الحساب</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم الأب -->
+    <section aria-labelledby="father-heading" class="space-y-6">
+        <div class="reveal-item flex items-center flex-wrap gap-3 px-2">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <i class="fa-solid fa-images text-lg"></i>
+            </div>
+            <h2 id="father-heading" class="text-2xl sm:text-3xl font-bold text-white">
+                الأب
+            </h2>
+            <span class="px-3 py-1 text-sm font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                (مش أكيد)
+            </span>
+        </div>
+
+        <!-- معرض الصور (صورتين مع إمكانية الاختيار والمعاينة من الجهاز) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- بطاقة صورة الأب 1 -->
+            <div class="glass-card tilt-card reveal-item rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-white text-base sm:text-lg">صورة الأب 1 (مش أكيد)</h3>
+                    <span class="text-xs text-slate-400">معاينة</span>
+                </div>
+                <!-- منطقة عرض الصورة -->
+                <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-900/70 border border-dashed border-slate-600 flex items-center justify-center">
+                    <img id="preview-1" src="" alt="صورة الأب 1 (مش أكيد)" class="w-full h-full object-cover hidden">
+                    <div id="placeholder-1" class="text-center p-4 space-y-2 text-slate-400">
+                        <i class="fa-regular fa-image text-4xl text-slate-500"></i>
+                        <p class="text-sm">اختر الصورة الأولى من جهازك لعرضها هنا</p>
+                    </div>
+                </div>
+                <!-- زر رفع / استبدال الصورة -->
+                <label class="cursor-pointer w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-semibold transition-colors duration-200">
+                    <i class="fa-solid fa-upload text-sm"></i>
+                    <span>اختيار / استبدال الصورة</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'preview-1', 'placeholder-1')">
+                </label>
+            </div>
+
+            <!-- بطاقة صورة الأب 2 -->
+            <div class="glass-card tilt-card reveal-item rounded-2xl p-4 sm:p-5 flex flex-col gap-4" style="transition-delay: 100ms;">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-white text-base sm:text-lg">صورة الأب 2 (مش أكيد)</h3>
+                    <span class="text-xs text-slate-400">معاينة</span>
+                </div>
+                <!-- منطقة عرض الصورة -->
+
+ً, [12/28/2026 6:59 PM]
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-900/70 border border-dashed border-slate-600 flex items-center justify-center">
+                    <img id="preview-2" src="" alt="صورة الأب 2 (مش أكيد)" class="w-full h-full object-cover hidden">
+                    <div id="placeholder-2" class="text-center p-4 space-y-2 text-slate-400">
+                        <i class="fa-regular fa-image text-4xl text-slate-500"></i>
+                        <p class="text-sm">اختر الصورة الثانية من جهازك لعرضها هنا</p>
+                    </div>
+                </div>
+                <!-- زر رفع / استبدال الصورة -->
+                <label class="cursor-pointer w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-semibold transition-colors duration-200">
+                    <i class="fa-solid fa-upload text-sm"></i>
+                    <span>اختيار / استبدال الصورة</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'preview-2', 'placeholder-2')">
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر أسفل الصفحة -->
+    <footer class="reveal-item pt-8 pb-4 text-center">
+        <p class="footer-glow text-xs sm:text-sm tracking-widest text-slate-300/80 select-none">
+            𝓔𝓛𝓛𝓜𝓞𝓞𝓡🐺
+        </p>
+    </footer>
+</main>
+
+<!-- سكربت معاينة الصور ونافذة الترحيب والتأثيرات الحركية -->
+<script>
+    function closeWelcomeModal() {
+        const modal = document.getElementById('welcome-modal');
+        const modalContent = document.getElementById('welcome-modal-content');
+        if (modal && modalContent) {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.add('scale-95');
+            document.body.classList.remove('overflow-hidden');
+            // تفعيل أنيميشن ظهور المحتوى بعد إغلاق نافذة الترحيب
+            initScrollReveal();
+            setTimeout(() => {
+                modal.remove();
+            }, 500);
+        }
+    }
+
+    function previewImage(event, imgId, placeholderId) {
+        try {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(imgId);
+                const placeholderEl = document.getElementById(placeholderId);
+                if (imgEl && placeholderEl) {
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                    placeholderEl.classList.add('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        } catch (err) {
+            console.error('حدث خطأ أثناء تحميل الصورة:', err);
+        }
+    }
+
+    // تأثيرات دخول متتابعة عند التمرير (IntersectionObserver)
+    function initScrollReveal() {
+        const items = document.querySelectorAll('.reveal-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        items.forEach((item) => observer.observe(item));
+    }
+
+    // تأثير 3D Tilt خفيف على البطاقات عند تحريك الماوس
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rotateX = ((y - rect.height / 2) / rect.height) * -6;
+            const rotateY = ((x - rect.width / 2) / rect.width) * 6;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`;
+        });
+        card.
+
+ً, [12/28/2026 6:59 PM]
+addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+
+    // خلفية النجوم والجزيئات المتوهجة (Canvas)
+    (function initParticles() {
+        const canvas = document.getElementById('bg-particles');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['rgba(217, 70, 239, 0.7)', 'rgba(6, 182, 212, 0.7)', 'rgba(168, 85, 247, 0.65)', 'rgba(255, 255, 255, 0.6)'];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 22000));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => {
+            resize();
+            animate();
+        });
+        resize();
+        animate();
+    })();
+</script>
